@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  background: #0C0C0C;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  color: #ffffff;
+}
+
+.font-unbounded {
+  font-family: 'Unbounded', sans-serif;
+}
+
+.font-syne {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+.hero-heading {
+  font-family: 'Unbounded', sans-serif;
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-heading-purple {
+  font-family: 'Unbounded', sans-serif;
+  background: linear-gradient(180deg, #C084FC 0%, #E879F9 40%, #A855F7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 35px rgba(217, 70, 239, 0.4));
+}
+
+/* Purple gradient display text (logo drip vibe) */
+.heading-drip {
+  font-family: 'Unbounded', sans-serif;
+  background: linear-gradient(180deg, #C084FC 0%, #A855F7 45%, #7E22CE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(147, 51, 234, 0.45));
+  padding-bottom: 0.15em;
+}
+
+.heading-chrome {
+  font-family: 'Unbounded', sans-serif;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E9D5FF 60%, #A1A1AA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 0.1em;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  color: transparent;
+}
+
+.text-outline-purple {
+  -webkit-text-stroke: 1.5px rgba(168, 85, 247, 0.55);
+  color: transparent;
+}
+
+@keyframes marquee-left-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right-loop {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.marquee-track-scroll {
+  display: flex;
+  width: max-content;
+  animation: marquee-left-loop var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee-track-scroll.reverse {
+  animation-name: marquee-right-loop;
+}
+
+.marquee-pause:hover .marquee-track-scroll {
+  animation-play-state: paused;
+}
+
+/* Slow spin for circular sticker badge */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+/* Mascot idle float */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+/* Glitch flicker */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+  97% { opacity: 0.6; }
+  98% { opacity: 1; }
+}
+.animate-flicker {
+  animation: flicker 4s linear infinite;
+}
+
+/* =============================================
+   MARQUEE RIBBON — PREMIUM EDITION
+   ============================================= */
+
+/* Wrapper */
+.marquee-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #050507;
+  padding: 14px 0 18px;
+  isolation: isolate;
+}
+
+/* Ambient purple glow behind both strips */
+.marquee-ambient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(147, 51, 234, 0.18) 0%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Top Strip ---- */
+.marquee-strip-top {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transform: rotate(-1.2deg) translateY(2px);
+  background: linear-gradient(90deg, #7C3AED 0%, #9333EA 40%, #A855F7 70%, #7C3AED 100%);
+  background-size: 200% 100%;
+  animation: gradient-shift 6s ease infinite;
+  padding: 10px 0;
+  box-shadow:
+    0 -4px 20px rgba(147, 51, 234, 0.5),
+    0  8px 30px rgba(147, 51, 234, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.2),
+    inset 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* ---- Bottom Strip ---- */
+.marquee-strip-bot {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transform: rotate(1.2deg) translateY(-2px);
+  background: #09090F;
+  border-top: 1.5px solid rgba(147, 51, 234, 0.5);
+  border-bottom: 1.5px solid rgba(147, 51, 234, 0.5);
+  padding: 10px 0;
+  box-shadow:
+    0 0 0 1px rgba(147,51,234,0.08),
+    inset 0 0 40px rgba(147, 51, 234, 0.06);
+}
+
+/* ---- Scrolling track ---- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---- Top text — filled black on purple ---- */
+.marquee-top-text {
+  color: #000;
+  letter-spacing: -0.03em;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.15);
+  transition: color 0.2s;
+}
+.marquee-top-sep {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Bottom text — outlined purple stroke on dark ---- */
+.marquee-bot-text {
+  -webkit-text-stroke: 1.5px #A855F7;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.55));
+  letter-spacing: -0.03em;
+  transition: filter 0.2s;
+}
+.marquee-bot-sep {
+  color: #7C3AED;
+  filter: drop-shadow(0 0 6px rgba(124, 58, 237, 0.8));
+}
+
+/* Glowing purple middle divider */
+.marquee-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #A855F7 20%, #E879F9 50%, #A855F7 80%, transparent 100%);
+  box-shadow: 0 0 12px 2px rgba(168, 85, 247, 0.7);
+  position: relative;
+  z-index: 2;
+  margin: -1px 0;
+}
+
+/* Soft edge fade — left */
+.marquee-fade-left {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 100px;
+  background: linear-gradient(to right, #050507 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Soft edge fade — right */
+.marquee-fade-right {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 100px;
+  background: linear-gradient(to left, #050507 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Animated gradient shift for top strip */
+@keyframes gradient-shift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* Marquee scroll keyframes */
+@keyframes marquee-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 26s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 30s linear infinite;
+}
+
+/* =============================================
+   ABOUT SECTION — Parallax Scroll Beats
+   ============================================= */
+
+/* Beat accent gradient text */
+.about-beat-accent {
+  font-family: 'Unbounded', sans-serif;
+  background: linear-gradient(135deg, #C084FC 0%, #E879F9 50%, #EC4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(217, 70, 239, 0.35));
+}
+
+/* Mascot settle keyframe (for optional CSS-only fallback) */
+@keyframes mascot-settle {
+  0%   { transform: scale(1.0) rotate(-2deg); }
+  60%  { transform: scale(1.05) rotate(2deg); }
+  100% { transform: scale(1.02) rotate(0deg); }
+}
+
+.animate-mascot-settle {
+  animation: mascot-settle 0.6s ease-out forwards;
+}
+
+/* Glow pulse for about section */
+@keyframes about-glow-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.55; }
+}
+
+.animate-about-glow {
+  animation: about-glow-pulse 3s ease-in-out infinite;
+}
+
+/* =============================================
+   PRELOADER — TinyWins-inspired Logo Cycle
+   ============================================= */
+
+@keyframes preloaderGlowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50%      { transform: scale(1.2); opacity: 0.7; }
+}
+
+.preloader-logo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+

@@ -1,0 +1,117 @@
+{
+  "theme": "dark",
+  "archetype": "Electric & Neon + Swiss High-Contrast (Streetwear Premium)",
+  "typography": {
+    "heading_font": "Unbounded",
+    "body_font": "Outfit",
+    "hierarchy": {
+      "h1": "text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase",
+      "h2": "text-4xl md:text-5xl font-bold tracking-tight uppercase",
+      "h3": "text-2xl md:text-3xl font-bold tracking-tight",
+      "body": "text-base md:text-lg font-medium leading-relaxed",
+      "small": "text-sm tracking-widest uppercase font-bold"
+    }
+  },
+  "colors": {
+    "background": "#000000",
+    "surface": "#0A0A0A",
+    "surface_glass": "rgba(0,0,0,0.6)",
+    "primary": "#9333EA",
+    "primary_hover": "#A855F7",
+    "text_main": "#FFFFFF",
+    "text_muted": "#A1A1AA",
+    "border": "rgba(147, 51, 234, 0.3)"
+  },
+  "visual_enhancers": {
+    "noise_texture": "Use a subtle SVG noise filter or background image with low opacity (10-15%) overlaying the main app background to avoid the 'flat digital' look. (Texture URL provided in media)",
+    "glassmorphism": "Use backdrop-blur-xl with bg-black/60 and a 1px border of white/10 or purple/30 for the sticky navbar and floating elements.",
+    "brutalism": "Use sharp corners (rounded-none or max rounded-md), stark borders, and high contrast. Hover states should feel snappy.",
+    "glow": "Use subtle drop-shadow-[0_0_15px_rgba(147,51,234,0.5)] on key primary buttons."
+  },
+  "layouts": {
+    "navbar": "Sticky at top, z-50, crystal glassmorphism (bg-black/60 backdrop-blur-xl), 1px solid border-b border-purple-900/40. Contains logo on left, 3 links in middle (hidden on mobile), solid purple CTA on right.",
+    "hero": "Min-height 90vh. Asymmetric. Large 'ROTT DROP' massive text spanning multiple lines. Background has a dark overlay of the streetwear model with bg-black/60. Include a floating badge or pill shaped element.",
+    "marquee": "Use react-fast-marquee just below the hero. Slow, organic drift. Text: 'ROTT DROP // NEW COLLECTION // GEN-Z AESTHETIC'. Font: Unbounded, outlined text or purple text on black background.",
+    "products_grid": "Bento-style asymmetric grid (grid-cols-1 md:grid-cols-12 gap-6). Product cards have brutalist 1px border. Image container overflow-hidden with group-hover:scale-105 transition. Price and title in a stark bottom bar of the card.",
+    "about": "Padding y-24 or y-32. Split layout: Left side huge typography for brand manifesto. Right side a tall image (lifestyle).",
+    "footer": "Massive 'ROTT DROP' text at the bottom. Minimal links. Contrast shift: pure black background if previous section was slightly lighter."
+  },
+  "components": {
+    "button_primary": "bg-[#9333EA] text-white font-bold tracking-widest uppercase px-8 py-4 rounded-none hover:bg-[#A855F7] transition-colors border border-[#9333EA] hover:shadow-[0_0_20px_rgba(147,51,234,0.4)]",
+    "button_secondary": "bg-transparent text-white font-bold tracking-widest uppercase px-8 py-4 rounded-none border border-white/20 hover:border-white transition-colors",
+    "product_card": "relative group flex flex-col bg-[#0A0A0A] border border-white/10 hover:border-[#9333EA]/50 transition-colors cursor-pointer"
+  },
+  "motion": {
+    "hover": "Images inside product cards should scale up slightly (scale-105) on hover over 0.4s ease-out. Borders change color.",
+    "scroll": "Use framer-motion to fade in and slide up text elements as they enter the viewport."
+  },
+  "accessibility": {
+    "contrast": "Ensure all text over images has a gradient overlay or bg-black/50 scrim behind it.",
+    "testing": "All interactive elements (buttons, links, product cards) MUST have data-testid attributes."
+  },
+  "media": {
+    "logo": {
+      "url": "https://customer-assets-gfyr7b9c.emergentagent.net/job_rott-drop-preview/artifacts/9zq8qtoy_rott%20drop%20logo.jpg",
+      "description": "Rott Drop Brand Logo"
+    },
+    "textures": {
+      "url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwxfHx0ZXh0dXJlJTIwZGFyayUyMGdyYWluJTIwbm9pc2UlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4NDE2NzgyMHww&ixlib=rb-4.1.0&q=85",
+      "description": "Dark grain noise texture for background overlays"
+    },
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1770236512224-794bda74b28f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHw0fHx1cmJhbiUyMHN0cmVldHdlYXIlMjBmYXNoaW9uJTIwcG9ydHJhaXQlMjBuaWdodHxlbnwwfHx8fDE3ODI0MzE5NTF8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Cyberpunk / Funky Gen Z model with red and blue lighting for the hero section background"
+    },
+    "products": [
+      {
+        "url": "https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxzdHJlZXR3ZWFyJTIwaG9vZGllJTIwamFja2V0JTIwaXNvbGF0ZWR8ZW58MHx8fHwxNzg1MDc0MjE3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Streetwear Hoodie - Clothing",
+        "title": "Urban Utility Hoodie",
+        "price": "$85.00"
+      },
+      {
+        "url": "https://images.pexels.com/photos/31744835/pexels-photo-31744835.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Fashion Sunglasses & Jewelry - Accessories",
+        "title": "Cyber Shade Glasses",
+        "price": "$45.00"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1545920281-8f9385c1b875",
+        "description": "Neon Heart Light - Decorative Items",
+        "title": "Neon Pulse Heart Sign",
+        "price": "$60.00"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1631297659547-c9623fef39ee?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwzfHx1cmJhbiUyMHN0cmVldHdlYXIlMjBmYXNoaW9uJTIwcG9ydHJhaXQlMjBuaWdodHxlbnwwfHx8fDE3ODI0MzE5NTF8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Skateboard Jacket - Clothing",
+        "title": "Midnight Rider Jacket",
+        "price": "$120.00"
+      }
+    ],
+    "about_image": {
+      "url": "https://images.unsplash.com/photo-1614028574724-baea020fbe9e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwyfHx1cmJhbiUyMHN0cmVldHdlYXIlMjBmYXNoaW9uJTIwcG9ydHJhaXQlMjBuaWdodHxlbnwwfHx8fDE3ODI0MzE5NTF8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Gritty street night shot for the About section"
+    }
+  },
+  "libraries_to_install": [
+    "framer-motion",
+    "react-fast-marquee",
+    "@phosphor-icons/react"
+  ],
+  "instructions_to_main_agent": [
+    "Use pure HTML and Tailwind CSS for layouts. Do not use generic Shadcn cards for marketing sections.",
+    "Implement the font links in index.html or import them in CSS (Google Fonts: Unbounded and Outfit).",
+    "Never use pure transparent backgrounds for the sticky navbar. Must use glassmorphism (bg-black/60 + backdrop-blur-xl).",
+    "Ensure the hero text overlays are legible by applying bg-black/50 to the image container.",
+    "Apply `data-testid` to all navigational elements, buttons, and product cards.",
+    "Embed the noise texture globally via a fixed div with pointer-events-none and opacity-10 to give the site a gritty aesthetic.",
+    "Make sure the logo fits the funky vibe; it has a black background, so blend it well with the dark mode navbar.",
+    "DO NOT use a universal transition (transition: all). Target specific properties like transition-colors or transition-transform.",
+    "DO NOT center align the app container in App.css."
+  ],
+  "GENERAL_UI_UX_DESIGN_GUIDELINES": [
+    "Design with generous spacing (2x or 3x the usual padding).",
+    "Create tension with asymmetrical layouts and bold typography.",
+    "Ensure contrast is high, especially for text over images (use APCA guidelines)."
+  ]
+}

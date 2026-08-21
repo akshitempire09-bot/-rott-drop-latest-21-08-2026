@@ -1,0 +1,7 @@
+{
+  "name": "rott-drop-frontend-shim",
+  "private": true,
+  "scripts": {
+    "start": "cd /app && yarn start"
+  }
+}

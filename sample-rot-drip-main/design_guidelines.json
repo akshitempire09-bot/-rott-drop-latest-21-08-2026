@@ -1,0 +1,121 @@
+{
+  "theme": "dark",
+  "project_context": {
+    "brand_name": "ROTT DROP",
+    "type": "E-commerce Landing Page (Single-Page)",
+    "target_audience": "Gen-Z, trend-conscious, streetwear fans, drop-culture enthusiasts.",
+    "vibe": "Premium yet funky, rebellious, streetwear-hybrid, high-energy."
+  },
+  "typography": {
+    "headings": {
+      "family": "Unbounded, Bebas Neue, or Clash Display",
+      "style": "Black/ExtraBold, tight tracking (tracking-tighter), uppercase for major sections.",
+      "usage": "Use massive scales (text-5xl to text-7xl for hero) but cap reasonably. Never use Inter for headings."
+    },
+    "body": {
+      "family": "Outfit or Manrope",
+      "style": "Clean geometric sans for legibility.",
+      "usage": "text-base to text-lg, high contrast against pure black."
+    },
+    "accents": {
+      "style": "Monospace (e.g., JetBrains Mono) or uppercase tiny sans (tracking-[0.2em]) for labels, prices, and drop times."
+    }
+  },
+  "colors": {
+    "background": "#000000",
+    "surface_light": "#0A0A0A",
+    "surface_glass": "rgba(255, 255, 255, 0.05)",
+    "foreground": "#FFFFFF",
+    "primary": "#A855F7",
+    "primary_glow": "rgba(168, 85, 247, 0.5)",
+    "border": "rgba(255, 255, 255, 0.15)",
+    "muted": "#888888",
+    "rules": [
+      "No full-screen gradients. Use pure black backgrounds.",
+      "Use vivid purple strictly for highlights, CTAs, and glowing hover states.",
+      "Ensure text contrast meets APCA/WCAG standards."
+    ]
+  },
+  "visual_enhancers": {
+    "textures": "Apply subtle film grain or noise overlays globally to kill digital flatness and enhance the 'street' vibe.",
+    "glassmorphism": "Use high-clarity glass (backdrop-blur-xl bg-white/5 border-white/10) for sticky navs and floating carts.",
+    "borders": "Sharp, 1px solid white/15 borders on containers. Neo-brutalist but dark.",
+    "shapes": "Rectangular, sharp edges (rounded-none or max rounded-sm). No soft bubbles."
+  },
+  "layouts": {
+    "navigation": "Sticky glass header (z-50). Logo on left, links center, 'Cart/Drop Alert' CTA on right. Must not be fully transparent.",
+    "hero_section": "Massive typography ('ROTT DROP'). Center the user's provided 3D mascot PNG. Use `react-fast-marquee` for kinetic background text ('/// LIMITED EDITION /// DROP 001 ///'). Overlay with grain.",
+    "trending_marquee_section": "Horizontal scrolling gallery of products using Framer Motion or Marquee. Highlight prices in vivid purple.",
+    "about_section": "Brand story area. Floating user-provided 3D leaning character (Framer Motion `animate={{ y: [0, -20, 0] }}`). Parallax scrolling on background elements.",
+    "categories_section": "Formerly 'Services'. Bento Grid (Mode A) showcasing Apparel, Accessories, and Collectibles. Aggressive asymmetry, overlapping text.",
+    "community_section": "Formerly 'Projects'. GSAP ScrollTrigger sticky-card stack. As user scrolls, Instagram-style lookbook cards stack on top of each other."
+  },
+  "grids": {
+    "bento_mode_a": "Grid cols-1 md:grid-cols-12, gap-8. Mix spans (e.g., col-span-8 row-span-2 for main category, col-span-4 for smaller accessories). Never fill the grid perfectly—leave negative space."
+  },
+  "components": {
+    "buttons": "Sharp pill-shape or harsh rectangle. Default: transparent with 1px border. Hover: Fills with vivid purple (#A855F7), text turns black, slight scale up.",
+    "product_cards": "Cardless design. Raw image with a 1px border. Price badge floating at the top right. Hovering over image reveals 'ADD TO CART' overlay.",
+    "badges": "Small neon pill shapes indicating 'SOLD OUT' or 'DROPPING SOON'."
+  },
+  "motion": {
+    "scrolling": "Implement Lenis for buttery smooth momentum scrolling. This is mandatory for a premium feel.",
+    "micro_interactions": "Framer motion for button hovers and image scaling (scale 1.05 on hover).",
+    "scroll_triggers": "GSAP for pinning the Community/Projects sticky-card stack and revealing elements on scroll."
+  },
+  "media": {
+    "image_urls": {
+      "apparel_product": {
+        "url": "https://images.unsplash.com/photo-1764069415093-4e4a80e326e5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHw0fHxzdHJlZXR3ZWFyJTIwaG9vZGllJTIwc3R1ZGlvJTIwc2hvdHxlbnwwfHx8fDE3ODU5MjQ0ODJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Gen-Z wearing white streetwear hoodie and sunglasses"
+      },
+      "accessory_product": {
+        "url": "https://images.unsplash.com/photo-1552337557-45792b252a2e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwyfHxzdHJlZXR3ZWFyJTIwc3VuZ2xhc3NlcyUyMGFjY2Vzc29yeXxlbnwwfHx8fDE3ODU5MjQ0ODJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Man in black Nike hoodie with sunglasses"
+      },
+      "collectible_product": {
+        "url": "https://images.unsplash.com/photo-1769805225495-c272e89c441d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHx2aW55bCUyMHRveSUyMGZpZ3VyZSUyMHVyYmFufGVufDB8fHx8MTc4NTkyNDQ4Mnww&ixlib=rb-4.1.0&q=85",
+        "description": "Black vinyl sculpture with white X eyes (matches brand dead smiley face)"
+      },
+      "community_lookbook_1": {
+        "url": "https://images.unsplash.com/photo-1721637686340-de9f8cebda5a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxnZW4lMjB6JTIwc3RyZWV0d2VhciUyMG1vZGVsJTIwZmFzaGlvbnxlbnwwfHx8fDE3ODU5MjQ0ODJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Woman in streetwear sitting in front of neon sign"
+      },
+      "graffiti_texture": {
+        "url": "https://images.unsplash.com/photo-1611063158871-7dd3ed4a2ac8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxncmFmZml0aSUyMHdhbGwlMjB1cmJhbiUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzg1OTI0NDgyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Urban graffiti text wall for background overlays"
+      }
+    },
+    "rules": "Never use placeholder images. Use `mix-blend-mode` on graffiti textures to integrate them cleanly into the black background."
+  },
+  "accessibility": {
+    "contrast": "Ensure vivid purple #A855F7 is legible on black. If used for text, increase lightness slightly or use bold weights.",
+    "testing": "All interactive elements (buttons, links, product cards) MUST include `data-testid` attributes (e.g., `data-testid=\"hero-shop-button\"`).",
+    "motion": "Respect `prefers-reduced-motion` for GSAP and Framer Motion."
+  },
+  "instructions_to_main_agent": [
+    "Use standard JS files (e.g. .jsx, .js).",
+    "Install and use `lenis` for smooth scrolling.",
+    "Install and use `react-fast-marquee` for kinetic typography ribbons.",
+    "Install `gsap` for the sticky-card stack in the Community section.",
+    "Build the 5 sections modularly.",
+    "For the mascot/3D characters, since you don't have the local PNGs, create high-quality placeholders or use Framer Motion divs that act as the drop zones for the user's PNGs (but still style them fully)."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: `transition: all`. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container. No `.App { text-align: center; }`.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, custom cursors, and selection states separate good from extraordinary.",
+    "NEVER use placeholder text for images. Use the provided Unsplash URLs.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Use sonner for toasts."
+  ]
+}
